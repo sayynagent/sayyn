@@ -1,0 +1,23 @@
+{
+  "name": "sayyn-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server.mjs",
+    "optimize-art": "node scripts/optimize-art.mjs"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "^0.8.0",
+    "gsap": "^3.12.7",
+    "three": "^0.172.0",
+    "@fontsource/schibsted-grotesk": "^5.1.1",
+    "@fontsource/azeret-mono": "^5.1.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5",
+    "vite": "^6.2.0"
+  }
+}

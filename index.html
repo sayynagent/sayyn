@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SAYYN · Robinhood Chain Event &amp; Custody Oracle</title>
+  <meta name="description" content="Event oracle for Robinhood Chain combining live BitGo custody signs, SHA-256 commit-before-measure, ANU vacuum collapse, and Ed25519 + ML-DSA-65 dual seals.">
+  <meta property="og:title" content="SAYYN · Robinhood Chain Event Oracle">
+  <meta property="og:description" content="Live BitGo custody signs bound by pre-measurement commit hash, collapsed via ANU quantum vacuum fluctuations, and sealed with Ed25519 + ML-DSA-65.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sayyn.xyz/">
+  <meta name="theme-color" content="#FAFAFA">
+  <link rel="icon" type="image/png" href="/brand/sayyn-logo-28.png">
+  <script>(function(){try{var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var seen=window.sessionStorage&&window.sessionStorage.getItem('sayyn_intro_seen')==='1';if(!rm&&!seen)document.documentElement.classList.add('intro-pending');}catch(e){}})();</script>
+</head>
+<body>
+  <canvas id="galleryFieldCanvas" class="gallery-field-canvas" aria-hidden="true"></canvas>
+  <!-- SITE INTRO: DARK MUSEUM GALLERY ROOM PUSH-IN (FIRST LOAD ONLY) -->
+  <div class="intro-veil" id="introVeil" role="region" aria-label="Opening gallery room animation">
+    <canvas class="intro-gallery-canvas" id="introGalleryCanvas" aria-hidden="true"></canvas>
+    <div class="intro-emblem-wrap" id="introEmblem" aria-hidden="true">
+      <span class="intro-emblem-ring"></span>
+      <img src="/brand/sayyn-logo-20261211.png" width="160" height="160" alt="">
+    </div>
+    <div class="intro-hud" id="introHud">
+      <span class="intro-caption mono-mini" id="introCaption" aria-hidden="true">GALLERY ROOM · ENTERING THE WAVE</span>
+      <button type="button" class="intro-skip" id="introSkipBtn" aria-label="Skip opening gallery animation">
+        <span>Skip intro</span>
+        <span class="intro-skip-kbd" aria-hidden="true">Esc</span>
+      </button>
+    </div>
+  </div>
+  <div class="ink-wake" id="inkWake" aria-hidden="true"></div>
+  <nav class="chapter-rail" id="chapterRail" aria-label="Chapters"></nav>
+
+  <!-- QUIET TOP NAV WITH SCULPTURAL CENTERED MENU TRIGGER -->
+  <header class="nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="#chamber" aria-label="SAYYN home">
+        <img class="brand-emblem" src="/brand/sayyn-logo-128.png" width="28" height="28" alt="SAYYN emblem">
+        <span>SAYYN</span>
+      </a>
+
+      <button type="button" class="center-menu-btn" id="menuToggleBtn" aria-expanded="false" aria-controls="cinemaMenu">
+        <span class="cm-lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="cm-label" id="menuBtnLabel">Index</span>
+        <span class="cm-dot" aria-hidden="true"></span>
+      </button>
+
+      <div class="nav-actions">
+        <button type="button" class="sound-btn" id="soundToggle" aria-pressed="false" title="Procedural Web Audio soundscape (off by default)">
+          <span class="sound-dot" aria-hidden="true"></span>
+          <span id="soundLabel">Sound: Off</span>
+        </button>
+
+        <a class="icon-link" id="navX" href="#ca-details" aria-label="Official X">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+
+        <a class="icon-link" id="navGh" href="#ca-details" aria-label="Official GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+
+        <div class="nav-wallet-wrap">
+          <button type="button" class="nav-wallet-btn" id="navWalletBtn" aria-expanded="false" aria-controls="walletPopover">
+            <span class="nw-dot" id="navWalletDot" aria-hidden="true"></span>
+            <span id="navWalletLabel">Wallet</span>
+          </button>
+          <div class="wallet-popover" id="walletPopover" hidden role="dialog" aria-label="Wallet and Robinhood Chain network switcher">
+            <div class="wp-head">
+              <span class="mono-mini">EVM WALLET &amp; NETWORK</span>
+              <button type="button" class="ca-pop-close" id="wpCloseBtn" aria-label="Close">×</button>
+            </div>
+            <p class="wp-note">Signs feed &amp; verification work without a wallet. Connect optionally to bind your address to commit hashes.</p>
+            <div class="wp-status" id="wpStatusLine">Not connected · read-only mode</div>
+            <div class="wp-wrong-banner" id="wpWrongNetBanner" hidden>
+              <span id="wpWrongNetText">Wrong network detected. Default is Mainnet 4663.</span>
+              <button type="button" class="btn-primary sm" id="wpSwitchDefaultBtn">Switch to Mainnet 4663</button>
+            </div>
+            <div class="wp-nets" role="group" aria-label="Robinhood Chain networks">
+              <button type="button" class="wp-net-btn" id="wpMainnetBtn" data-chain="4663">
+                <strong>Mainnet 4663</strong>
+                <span>Default · Live Signs</span>
+              </button>
+              <button type="button" class="wp-net-btn" id="wpTestnetBtn" data-chain="46630">
+                <strong>Testnet 46630</strong>
+                <span>Staging · Faucet</span>
+              </button>
+            </div>
+            <div class="wp-actions">
+              <button type="button" class="btn-primary sm" id="wpConnectBtn">Connect EVM Wallet</button>
+            </div>
+          </div>
+        </div>
+
+        <a class="btn-primary nav-cta" href="#askInput">Collapse</a>
+      </div>
+    </div>
+    <div class="nav-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+  </header>
+
+  <!-- CINEMATIC FULL-SCREEN INK-CURTAIN MENU POPUP -->
+  <div class="cinema-menu" id="cinemaMenu" hidden role="dialog" aria-modal="true" aria-label="Exhibition Index">
+    <div class="cm-backdrop" id="cmBackdrop"></div>
+    <div class="cm-sheet" id="cmSheet">
+      <div class="wrap cm-inner">
+        <div class="cm-left">
+          <span class="mono-mini">EXHIBITION INDEX · SAYYN</span>
+          <nav class="cm-nav" aria-label="Chapters">
+            <a href="#chamber" data-note="Plate I · Un-cropped living Sumi-e wave, live telemetry &amp; event collapse chamber."><span>I</span><b>The Chamber</b></a>
+            <a href="#signs" data-note="Live BitGo hoodethTokens.ts custody commits, PRs &amp; Mainnet 4663 eth_getCode registry."><span>I·B</span><b>Live Signs</b></a>
+            <a href="#collective" data-note="Daily Collective call, Public Track Record, Leaderboard &amp; Archive Wall."><span>II</span><b>Collective &amp; Record</b></a>
+            <a href="#proof-core" data-note="Relay transparency, rigging defense &amp; frameless 3D horological seal anatomy."><span>III</span><b>Zero-Trust Proof</b></a>
+            <a href="#beacon" data-note="Plate III · Obsidian dark polarity flip, Mainnet 4663 / Testnet 46630 &amp; Agent MCP."><span>IV</span><b>The Vacuum Abyss</b></a>
+            <a href="#verify" data-note="SHA-256 Hash-Chained Ledger, Tamper 1 Byte demo &amp; 16-bit offline Verifier."><span>V</span><b>Ledger &amp; Verifier</b></a>
+            <a href="#boundaries" data-note="Hard Walls, Who Can Do What, Dual Seal limits, Contracts &amp; Weakest-First FAQ."><span>VI</span><b>The Boundaries</b></a>
+          </nav>
+        </div>
+
+        <div class="cm-right">
+          <div class="cm-preview-box">
+            <span class="mono-mini">SELECTED CHAPTER</span>
+            <p class="cm-note" id="cmNote">Plate I · Un-cropped living Sumi-e wave, live telemetry &amp; event collapse chamber.</p>
+          </div>
+
+          <div class="cm-routes">
+            <span class="mono-mini">PROTOCOL ROUTES</span>
+            <a href="/contracts" class="cm-route-link"><b>Contracts &amp; Networks (/contracts)</b><span>Mainnet 4663 vs Testnet 46630 registry →</span></a>
+            <a href="/docs" class="cm-route-link"><b>Documentation (/docs)</b><span>Commit rules, PQ verifier, HTTP API &amp; MCP →</span></a>
+            <a href="/proof" class="cm-route-link"><b>Live Proof Ledger (/proof)</b><span>Every capability checked live, simulation, or planned →</span></a>
+            <a href="/mcp" class="cm-route-link"><b>Agent MCP Discovery (/mcp)</b><span>6 Streamable HTTP JSON-RPC 2.0 tools →</span></a>
+          </div>
+
+          <div class="cm-utility-row">
+            <button type="button" class="btn-ghost sm" id="menuSoundBtn">Sound: Off</button>
+            <button type="button" class="btn-ghost sm" id="menuCloseBtn">Close (Esc)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================================================
+         CHAPTER I · PLATE I: UN-ZOOMED FULL-100vh LIVING SUMI-E HERO
+         ============================================================ -->
+    <section class="hero" id="chamber">
+      <div class="hero-stage" id="heroStage">
+        <img
+          id="heroPaintingImg"
+          class="hero-painting-fallback"
+          src="/img/wave-hero.webp"
+          srcset="/img/wave-hero-sm.webp 960w, /img/wave-hero.webp 1600w"
+          sizes="100vw"
+          width="1600"
+          height="900"
+          alt="Un-cropped monochrome Japanese sumi-e ocean wave arching above a tiny solitary silhouette in white space"
+          fetchpriority="high"
+        >
+        <canvas id="waveCanvas" class="hero-wave-canvas" aria-hidden="true"></canvas>
+        <div class="hero-sky-veil" aria-hidden="true"></div>
+        <div class="collapse-axis" id="collapseAxis" aria-hidden="true"></div>
+      </div>
+
+      <div class="wrap hero-overlay">
+        <div class="hero-editorial">
+          <div class="hero-kicker">
+            <span class="mono-tag" id="heroEntropyTag">SIMULATION · COMMIT → MEASURE</span>
+            <span class="kicker-dot sy-anim sy-pulse" data-anim-scope aria-hidden="true"></span>
+            <span class="mono-tag muted" id="heroChainTag">ROBINHOOD CHAIN 4663</span>
+          </div>
+
+          <h1 class="hero-title">Ask the Robinhood<br>Chain oracle.</h1>
+
+          <p class="hero-lede">
+            Bound to live BitGo custody signs and hashed before any draw. One vacuum fluctuation collapses the event into <strong>YES</strong> or <strong>NO</strong>, sealed under SHA-256, Ed25519, and ML-DSA-65.
+          </p>
+
+          <form class="ask-deck" id="collapseForm" autocomplete="off">
+            <label class="sr-only" for="askInput">Your Robinhood Chain event question</label>
+            <div class="ask-row">
+              <input
+                id="askInput"
+                name="question"
+                type="text"
+                maxlength="220"
+                placeholder="Will a new BitGo custody token deploy bytecode on Robinhood Chain 4663 before 00:00 UTC?"
+                required
+              >
+              <button type="submit" class="btn-primary ask-submit" id="collapseBtn">
+                <span class="btn-label">Collapse</span>
+                <span class="btn-kbd" aria-hidden="true">↵</span>
+              </button>
+            </div>
+
+            <div class="bound-sign-bar" id="boundSignBar" hidden>
+              <span class="mono-mini" id="boundSignLabel">Bound sign: none</span>
+              <button type="button" class="prompt-chip" id="clearBoundSignBtn">Clear sign ×</button>
+            </div>
+
+            <div class="ask-foot">
+              <div class="ask-prompts" id="heroSignsQuickRow" aria-label="Event questions">
+                <span class="mono-mini">Bind event:</span>
+                <button type="button" class="prompt-chip" data-q="Will a new BitGo custody commit land in hoodethTokens.ts before 00:00 UTC?">New BitGo commit?</button>
+                <button type="button" class="prompt-chip" data-q="Will a Robinhood Chain 4663 token show verified ERC-20 bytecode activation today?">4663 bytecode drop?</button>
+                <button type="button" class="prompt-chip" data-q="Will a public Chainlink price feed go live on Robinhood Chain 4663 this week?">Chainlink feed?</button>
+              </div>
+              <div class="wallet-bar">
+                <button type="button" class="wallet-link" id="walletBtn">Connect wallet (optional)</button>
+                <span class="mono-mini" id="walletState"></span>
+              </div>
+            </div>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+          </form>
+        </div>
+
+        <!-- FLOOR #4: LIVE COUNTER + SIGNS + NETWORK + DUAL SEAL STRIP -->
+        <div class="hero-metrics-wrap">
+          <div class="hero-metrics-strip" id="heroMetricsStrip" aria-label="Live protocol telemetry">
+            <div class="hm-cell" data-state="live">
+              <span class="hm-label">TODAY</span>
+              <strong class="hm-val" id="hmToday">Loading ledger...</strong>
+            </div>
+            <div class="hm-cell" data-state="live">
+              <span class="hm-label">BITGO SIGNS FEED</span>
+              <a class="hm-val hm-link" id="hmSigns" href="#signs">Checking GitHub...</a>
+            </div>
+            <div class="hm-cell" data-state="live">
+              <span class="hm-label">MAINNET 4663 · BEACON</span>
+              <strong class="hm-val" id="hmBeacon">Checking pulse...</strong>
+            </div>
+            <div class="hm-cell" data-state="live">
+              <span class="hm-label">DUAL SEAL · LEDGER HEAD</span>
+              <a class="hm-val hm-link" id="hmHead" href="#verify">Ed25519 + ML-DSA-65</a>
+            </div>
+          </div>
+          <div class="hm-degraded-bar" id="hmDegradedBar" hidden>
+            <span class="mono-mini" id="hmDegradedText">(cached · upstream unreachable)</span>
+            <button type="button" class="btn-ghost sm" id="hmRetryBtn">Retry</button>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#signs" aria-label="Scroll to Live Signs">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- INLINE COLLAPSE RECEIPT BAND (UNFOLDS WITH FLOOR #6 CLIP-PATH REVEAL) -->
+    <section class="receipt-band" id="receiptStage" hidden aria-live="polite">
+      <div class="wrap">
+        <div class="receipt-card" id="receiptCard">
+          <div class="receipt-top">
+            <div class="receipt-id-group">
+              <span class="mono-tag" id="rcId">SYN-0001</span>
+              <span class="status-chip" id="rcSourceBadge">SIMULATION</span>
+              <span class="status-chip" id="rcSignBadge" hidden>EVENT SIGN</span>
+            </div>
+            <div class="receipt-actions-top">
+              <button type="button" class="btn-ghost sm" id="verifyReceiptSealBtn">Verify Dual Seal</button>
+              <button type="button" class="btn-ghost sm" id="inspectGalleryBtn">Inspect Full Frame</button>
+              <button type="button" class="btn-ghost sm" id="downloadPrintBtn">Download Wave-Print PNG</button>
+              <a class="btn-ghost sm" id="shareXBtn" target="_blank" rel="noopener">Share on X ↗</a>
+            </div>
+          </div>
+
+          <div class="seal-verify-banner" id="rcVerifyBanner" hidden></div>
+
+          <div class="receipt-grid">
+            <div class="receipt-verdict-col">
+              <p class="receipt-q" id="rcQuestion">Pending question</p>
+              <div class="verdict-display" id="rcVerdict">YES</div>
+              <div class="witness-box">
+                <div class="witness-head-row">
+                  <div class="mono-mini witness-head">THE WITNESS (READ-ONLY)</div>
+                  <span class="status-chip" id="rcWitnessModeChip">STANDBY</span>
+                </div>
+                <p class="witness-text" id="rcWitness">Pending inscription.</p>
+                <p class="witness-limit" id="rcWitnessLabel">Commentary only · cannot alter the quantum bit.</p>
+              </div>
+            </div>
+
+            <div class="receipt-print-col">
+              <canvas id="wavePrintCanvas" width="720" height="440" class="wave-print-canvas" aria-label="Deterministic wave-print seeded from your quantum measurement"></canvas>
+              <div class="mono-mini print-caption">
+                <span>UNIQUE WAVE-PRINT · SEEDED FROM RAW UINT16</span>
+                <span id="rcHexCaption">0x0000</span>
+              </div>
+            </div>
+          </div>
+
+          <dl class="spec-grid">
+            <div><dt>RAW QUANTUM VALUE</dt><dd id="rcRaw">Pending</dd></div>
+            <div><dt>DERIVATION BIT</dt><dd id="rcBit">Pending</dd></div>
+            <div><dt>COMMIT TIMESTAMP</dt><dd id="rcCommitTs">Pending</dd></div>
+            <div><dt>MEASURE TIMESTAMP</dt><dd id="rcMeasureTs">Pending</dd></div>
+            <div><dt>CHAIN SEQUENCE</dt><dd id="rcSeq">#1</dd></div>
+            <div><dt>PREV RECEIPT HASH</dt><dd id="rcPrevHash">Pending</dd></div>
+            <div class="span-2"><dt>PRE-MEASUREMENT COMMIT HASH (SHA-256)</dt><dd id="rcCommitHash">Pending</dd></div>
+            <div class="span-2"><dt>CHAIN LINK &amp; DUAL SEAL (ED25519 + ML-DSA-65 FIPS 204)</dt><dd id="rcReceiptHash">Pending</dd></div>
+          </dl>
+
+          <div class="receipt-bottom">
+            <span class="mono-mini" id="rcAnchorNote">Anchor: Robinhood Chain (4663) · contract deploy pending</span>
+            <div class="receipt-bottom-btns">
+              <button type="button" class="btn-ghost sm" id="loadIntoVerifierBtn">Re-verify bit &amp; chain below ↓</button>
+              <button type="button" class="btn-ghost sm" id="askAgainBtn">Ask another ↑</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINEMATIC MARQUEE STRIP -->
+    <div class="marquee-band" id="marqueeBand">
+      <div class="marquee-shift" id="marqueeShift">
+        <div class="marquee-track" id="marqueeTrack">
+          <div class="marquee-group">
+            <span>BITGO CUSTODY SIGNS</span><i>/</i>
+            <span class="ghost">COMMIT BEFORE MEASURE</span><i>/</i>
+            <span>ANU VACUUM FLUCTUATION</span><i>/</i>
+            <span class="ghost">ML-DSA-65 + ED25519 SEAL</span><i>/</i>
+            <span>ROBINHOOD CHAIN 4663</span><i>/</i>
+            <span class="ghost">HASH-CHAINED RECEIPT</span><i>/</i>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>BITGO CUSTODY SIGNS</span><i>/</i>
+            <span class="ghost">COMMIT BEFORE MEASURE</span><i>/</i>
+            <span>ANU VACUUM FLUCTUATION</span><i>/</i>
+            <span class="ghost">ML-DSA-65 + ED25519 SEAL</span><i>/</i>
+            <span>ROBINHOOD CHAIN 4663</span><i>/</i>
+            <span class="ghost">HASH-CHAINED RECEIPT</span><i>/</i>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="marquee-pause" id="marqueePauseBtn" aria-pressed="false" title="Pause ticker motion">Pause</button>
+    </div>
+
+    <!-- ============================================================
+         CHAPTER I·B · LIVE SIGNS REGISTER (BITGO + ROBINHOOD CHAIN 4663)
+         ============================================================ -->
+    <section class="sec" id="signs">
+      <div class="wrap">
+        <div class="draw-line" aria-hidden="true"></div>
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow"><span class="chap-num">I·B</span>PUBLIC EVIDENCE FEED</p>
+            <h2 class="reveal-words">Live Signs on Robinhood Chain.</h2>
+          </div>
+          <p class="sec-lede">
+            A sign is a public record, never a prediction. Live BitGo <code>hoodethTokens.ts</code> commits, PRs, and Mainnet <code>4663</code> bytecode probes displayed alongside honest <code>PLANNED</code> adapters.
+          </p>
+        </div>
+
+        <div class="signs-source-bar">
+          <div class="signs-sources-list" id="signsSourcesList">
+            <span class="status-chip">CHECKING SOURCES</span>
+          </div>
+          <div class="signs-bar-actions">
+            <span class="mono-mini" id="signsCacheMeta">15m server cache</span>
+            <button type="button" class="refresh-btn" id="signsRefreshBtn">Refresh signs ↻</button>
+          </div>
+        </div>
+
+        <div class="signs-grid">
+          <div class="signs-feed-panel">
+            <div class="panel-top-row">
+              <div>
+                <span class="mono-mini">CUSTODY &amp; ON-CHAIN SIGNALS</span>
+                <h3>Recent BitGo &amp; 4663 Observations</h3>
+              </div>
+              <span class="mono-mini" id="signsTotalLabel">Loading...</span>
+            </div>
+            <div class="signs-list" id="signsList" role="list">
+              <p class="mono-mini">Fetching live BitGo hoodethTokens registry and 4663 eth_getCode probes...</p>
+            </div>
+          </div>
+
+          <aside class="signs-side-col">
+            <div class="signs-side-card" id="specimenInspector">
+              <div class="bb-head">
+                <h3>Specimen Inspector</h3>
+                <span class="status-chip" id="specStatusChip">SELECT SIGN</span>
+              </div>
+              <div id="specimenBody" class="specimen-body">
+                <p class="mono-mini">Select any sign on the left to inspect its raw evidence link, commit SHA, or Mainnet 4663 bytecode size.</p>
+              </div>
+            </div>
+
+            <div class="signs-side-card" id="tokenOrderCard">
+              <div class="bb-head">
+                <h3>One Token In Order</h3>
+                <div class="token-order-nav">
+                  <button type="button" class="btn-ghost sm" id="prevTokenBtn" aria-label="Previous token">←</button>
+                  <span class="mono-mini" id="tokenOrderSym">TSLA</span>
+                  <button type="button" class="btn-ghost sm" id="nextTokenBtn" aria-label="Next token">→</button>
+                </div>
+              </div>
+              <div id="tokenOrderSteps" class="token-order-steps">
+                <p class="mono-mini">Loading custody-to-chain lifecycle...</p>
+              </div>
+            </div>
+
+            <div class="signs-side-card">
+              <div class="bb-head">
+                <h3>Coverage Gap</h3>
+                <span class="mono-mini">HONEST LIMITS</span>
+              </div>
+              <ul class="coverage-list" id="coverageGapList">
+                <li><strong>LIVE:</strong> BitGoJS <code>hoodethTokens.ts</code> commits, PRs &amp; Mainnet <code>4663</code> <code>eth_getCode</code> checks.</li>
+                <li><strong>PLANNED:</strong> Chainlink feed watcher and public app listing adapters remain unbuilt until verified.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER II · COLLECTIVE, PUBLIC TRACK RECORD, LEADERBOARD & ARCHIVE
+         ============================================================ -->
+    <section class="sec" id="collective">
+      <div class="wrap">
+        <div class="draw-line" aria-hidden="true"></div>
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow"><span class="chap-num">II</span>DAILY SHARED ORACLE &amp; RECORD</p>
+            <h2 class="reveal-words">Collective, Track Record &amp; Leaderboard.</h2>
+          </div>
+          <p class="sec-lede">
+            Place your YES/NO call on today's Robinhood Chain question before 00:00 UTC, audit past accuracy against real evidence, and compare callers against the vacuum.
+          </p>
+        </div>
+
+        <div class="collective-tabs" role="tablist" aria-label="Collective and Track Record views">
+          <button type="button" role="tab" class="tab-btn active" data-coltab="daily" aria-selected="true">Daily Collective Call</button>
+          <button type="button" role="tab" class="tab-btn" data-coltab="track" aria-selected="false">Public Track Record</button>
+          <button type="button" role="tab" class="tab-btn" data-coltab="board" aria-selected="false">Callers vs Vacuum</button>
+        </div>
+
+        <div class="collective-monolith" id="collectiveBoard">
+          <div class="collective-wave-strip">
+            <canvas id="collectiveCanvas" class="collective-canvas" aria-hidden="true"></canvas>
+            <span class="mono-mini strip-label" id="metricSource">SIMULATION · LOCAL CSPRNG</span>
+          </div>
+
+          <!-- PANE 1: DAILY COLLECTIVE -->
+          <div class="collective-split" id="colPaneDaily">
+            <div class="collective-active">
+              <div class="collective-top">
+                <span class="mono-tag" id="colEpoch">EPOCH PENDING</span>
+                <div class="collective-status-wrap" data-anim-scope>
+                  <svg class="sy-glyph sy-anim sy-drip" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path d="M12 3C12 3 7 10 7 14a5 5 0 0 0 10 0c0-4-5-11-5-11z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                  <span class="status-chip" id="colStatus">SIMULATION</span>
+                </div>
+              </div>
+              <p class="collective-q" id="colQuestion">Loading today's shared Robinhood Chain question...</p>
+
+              <div class="col-call-deck">
+                <div class="col-call-row">
+                  <label class="sr-only" for="colHandleInput">Caller handle</label>
+                  <input id="colHandleInput" type="text" maxlength="32" placeholder="Optional handle (or anon-caller)">
+                  <button type="button" class="btn-primary sm" id="callYesBtn">Call YES</button>
+                  <button type="button" class="btn-ghost sm" id="callNoBtn">Call NO</button>
+                </div>
+                <div class="col-tally-bar">
+                  <div class="col-tally-labels mono-mini">
+                    <span id="colTallyYes">YES: 0</span>
+                    <span id="colTallyTotal">0 public calls</span>
+                    <span id="colTallyNo">NO: 0</span>
+                  </div>
+                  <div class="col-tally-track"><i id="colTallyFill" style="width: 50%"></i></div>
+                </div>
+                <p class="mono-mini col-call-msg" id="colCallMsg" hidden></p>
+              </div>
+
+              <div class="collective-foot">
+                <div class="countdown-box">
+                  <span class="mono-mini">NEXT COLLAPSE (00:00 UTC)</span>
+                  <strong class="countdown-val" id="colCountdown">--:--:--</strong>
+                </div>
+                <div class="collective-rule">
+                  <span class="mono-mini">PRE-PUBLISHED RULE</span>
+                  <code id="colRule">rawUint16 &amp; 1 === 1 ? "YES" : "NO"</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="collective-archive">
+              <div class="archive-head">
+                <span class="mono-mini">PAST EPOCHS · CLICK TO INSPECT WAVE</span>
+                <button type="button" class="refresh-btn" id="colRefreshBtn">Refresh ↻</button>
+              </div>
+              <div class="archive-list" id="colHistory"></div>
+              <div class="epoch-preview" id="epochPreview" hidden>
+                <canvas id="epochWaveCanvas" width="520" height="160" class="epoch-wave-canvas"></canvas>
+                <div class="mono-mini epoch-preview-meta" id="epochPreviewMeta"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 2: PUBLIC TRACK RECORD -->
+          <div class="col-subpane" id="colPaneTrack" hidden>
+            <div class="track-stats-bar" id="trackStatsBar">
+              <div><span class="mono-mini">TOTAL COLLAPSES</span><strong id="trTotal">0</strong></div>
+              <div><span class="mono-mini">RESOLVED</span><strong id="trResolved">0</strong></div>
+              <div><span class="mono-mini">ACCURACY</span><strong id="trAccuracy">--</strong></div>
+              <div><span class="mono-mini">OPEN / PENDING</span><strong id="trPending">0</strong></div>
+            </div>
+            <div class="hscroll-table-wrap">
+              <table class="walls-table">
+                <thead>
+                  <tr><th>Receipt</th><th>Event Question</th><th>Verdict</th><th>Outcome</th><th>Evidence</th></tr>
+                </thead>
+                <tbody id="trackRecordRows">
+                  <tr><td colspan="5" class="mono-mini">Loading public track record...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANE 3: CALLERS VS VACUUM LEADERBOARD -->
+          <div class="col-subpane" id="colPaneBoard" hidden>
+            <div class="track-stats-bar" id="boardBenchmarkBar">
+              <div><span class="mono-mini">VACUUM BENCHMARK</span><strong id="lbVacName">Vacuum Benchmark</strong></div>
+              <div><span class="mono-mini">HITS / RESOLVED</span><strong id="lbVacRatio">0 / 0</strong></div>
+              <div><span class="mono-mini">WIN RATE</span><strong id="lbVacPct">--</strong></div>
+              <div><span class="mono-mini">ACTIVE CALLERS</span><strong id="lbCallerCount">0</strong></div>
+            </div>
+            <div class="hscroll-table-wrap">
+              <table class="walls-table">
+                <thead>
+                  <tr><th>#</th><th>Caller</th><th>Latest Side</th><th>Calls</th><th>Hits / Resolved</th><th>Status</th></tr>
+                </thead>
+                <tbody id="leaderboardRows">
+                  <tr><td colspan="6" class="mono-mini">Loading callers vs vacuum standings...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- THE ARCHIVE WALL: HORIZONTAL EXHIBITION OF REAL RECENT COLLAPSES -->
+        <div class="archive-wall-block" id="archiveWallBlock">
+          <div class="wall-head">
+            <div>
+              <span class="mono-mini">THE ARCHIVE WALL · RECENT COLLAPSES</span>
+              <p class="wall-sub">Every collapse generates an irreproducible wave-print from its raw uint16. Hover a print to awaken it; click to inspect full frame.</p>
+            </div>
+            <span class="mono-mini" id="wallCount">0 prints hung</span>
+          </div>
+          <div class="wall-track" id="archiveWallTrack" aria-label="Recent collapse receipts exhibition"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PLATE II · FULL-BLEED LIVING WEBGL DUAL-WAVE SPLIT CREST
+         ============================================================ -->
+    <section class="cine-band cine-light" id="crest">
+      <div class="cine-media" id="crestMedia">
+        <img
+          id="crestFallbackImg"
+          src="/img/split-crest.webp"
+          srcset="/img/split-crest-sm.webp 960w, /img/split-crest.webp 1600w"
+          sizes="100vw"
+          width="1600"
+          height="900"
+          alt="Two monochrome sumi-e ocean waves surging symmetrically apart across a white corridor of stillness"
+          loading="lazy"
+        >
+        <canvas id="crestCanvas" class="crest-canvas" aria-hidden="true"></canvas>
+        <div class="cine-split-axis" id="crestAxis" aria-hidden="true"></div>
+        <div class="cine-light-scrim" aria-hidden="true"></div>
+      </div>
+      <div class="wrap cine-copy">
+        <div class="cine-meta">
+          <span class="mono-mini">PLATE II · THE SPLIT CREST</span>
+          <span class="cine-states"><span>|0⟩ NO</span><i>·</i><span class="yes">|1⟩ YES</span></span>
+        </div>
+        <p class="cine-statement reveal-words">Before measurement,<br>neither answer exists.</p>
+        <p class="cine-sub">Your question is committed while both waves are still unbroken, locking the hash and the bit rule before Canberra measures the vacuum.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER III · ZERO-TRUST PROOF CORE (FLOOR #1 + FLOOR #3)
+         ============================================================ -->
+    <section class="sec" id="proof-core">
+      <div class="wrap">
+        <div class="draw-line" aria-hidden="true"></div>
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow"><span class="chap-num">III</span>ZERO-TRUST PROOF CORE</p>
+            <h2 class="reveal-words">Verify why it cannot cheat.</h2>
+          </div>
+          <p class="sec-lede">
+            Inspect every field the server holds at commit time, then try four ways to rig the verdict. Every manipulation attempt hits a printed rule error.
+          </p>
+        </div>
+
+        <div class="proof-core-grid">
+          <!-- FLOOR #1 LEFT: "It cannot pick the answer" (RELAY VIEW) -->
+          <div class="relay-panel" id="relayPanel">
+            <div class="panel-top-row">
+              <div>
+                <span class="mono-mini live-kicker" data-anim-scope><i class="live-dot-mini sy-anim sy-pulse" aria-hidden="true"></i>TRANSPARENCY INSPECTOR</span>
+                <h3>It cannot pick the answer</h3>
+              </div>
+              <div class="view-tabs" role="tablist" aria-label="Oracle state view">
+                <button type="button" role="tab" class="tab-btn active" id="tabVisitorView" aria-selected="true">Visitor View</button>
+                <button type="button" role="tab" class="tab-btn" id="tabServerView" aria-selected="false">Oracle Server View</button>
+              </div>
+            </div>
+
+            <div class="relay-meta-line">
+              <span class="mono-mini" id="relayReceiptSource">Bound to latest receipt</span>
+              <span class="status-chip" id="relayModeChip">VISITOR</span>
+            </div>
+
+            <dl class="relay-fields" id="relayFields"></dl>
+
+            <p class="relay-banner" id="relayBanner" hidden>
+              ORACLE SERVER VIEW: this is every field SAYYN holds at commit time. The question is already hashed before Canberra draws a number, and the derivation rule is fixed.
+            </p>
+          </div>
+
+          <!-- FLOOR #1 RIGHT: "Try to rig the collapse" (CLIENT RULE SIMULATOR) -->
+          <div class="rig-panel" id="rigPanel">
+            <div class="panel-top-row">
+              <div>
+                <span class="mono-mini">INTERACTIVE RULE ENGINE</span>
+                <h3>Try to rig the collapse</h3>
+              </div>
+              <span class="sim-tag">SIMULATION · CLIENT RULE ENGINE</span>
+            </div>
+
+            <p class="rig-state-meta" id="rigStateMeta">Active receipt: loading...</p>
+
+            <div class="rig-actions" role="group" aria-label="Rigging attempt scenarios">
+              <button type="button" class="rig-btn" data-rig="swap">Swap question after ANU draw</button>
+              <button type="button" class="rig-btn" data-rig="reroll">Re-roll ANU until YES</button>
+              <button type="button" class="rig-btn" data-rig="flip">Flip bit rule (bit 0 -&gt; bit 1)</button>
+              <button type="button" class="rig-btn" data-rig="witness">Override verdict via Witness AI</button>
+            </div>
+
+            <div class="rig-verdict-box" id="rigVerdictBox" data-status="ok" aria-live="polite">
+              <div class="rig-verdict-head">
+                <span class="rig-code" id="rigCode">Accepted · Ok(VerdictSealed)</span>
+                <button type="button" class="btn-ghost sm" id="rigResetBtn">Reset clean collapse</button>
+              </div>
+              <p class="rig-reason" id="rigReason">Commit timestamp precedes measurement, bit derivation is locked to rawUint16 &amp; 1, and The Witness runs read-only post-seal.</p>
+              <div class="rig-diff mono-mini" id="rigDiff">Status: clean receipt verified · zero mutations attempted.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOOR #3: ANATOMY OF A COLLAPSE (UNBOUNDED 3D SEAL BACKDROP + TEXT AVOIDANCE BELOW HEAD) -->
+    <section class="sec protocol-sec" id="protocol" data-seal-focus="wide">
+      <div class="wrap">
+        <div class="draw-line" aria-hidden="true"></div>
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow"><span class="chap-num">III·B</span>ANATOMY OF A COLLAPSE</p>
+            <h2 class="reveal-words">Five steps from question to proof.</h2>
+          </div>
+          <p class="sec-lede">
+            Scroll or click any lock. One real Collapse Receipt from the chamber mutates field by field beside the horological seal.
+          </p>
+        </div>
+      </div>
+
+      <div class="protocol-stage-wrap">
+        <div class="protocol-seal-backdrop" id="protocolSealBackdrop" aria-hidden="true">
+          <canvas id="seal3dCanvas" class="protocol-seal-canvas"></canvas>
+        </div>
+
+        <div class="wrap">
+          <div class="protocol-exhibition">
+          <div class="filament-grid">
+            <div class="filament-rail" aria-hidden="true">
+              <div class="filament-track"><i id="filamentFill"></i></div>
+            </div>
+            <ol class="locks-list" id="locksList">
+              <li class="lock-step active" data-step="0" tabindex="0">
+                <div class="lock-num">01 · COMMIT LOCK</div>
+                <h3>The question hashes before physics speaks.</h3>
+                <p>We compute <code>sha256(question | address | nonce)</code> and stamp <code>commitTs</code> before requesting any quantum number. At this instant the answer does not exist.</p>
+                <div class="lock-datum"><code>commitHash = sha256(q | addr | nonce)</code></div>
+              </li>
+              <li class="lock-step" data-step="1" tabindex="0">
+                <div class="lock-num">02 · VACUUM MEASURE</div>
+                <h3>One uint16 is drawn from vacuum noise.</h3>
+                <p>ANU Quantum Numbers (Canberra) measures vacuum fluctuations via homodyne detection after <code>commitTs</code>. Numbers are destroyed after delivery and never reused.</p>
+                <div class="lock-datum"><code>measureTs &gt; commitTs · uint16 ∈ [0, 65535]</code></div>
+              </li>
+              <li class="lock-step" data-step="2" tabindex="0">
+                <div class="lock-num">03 · BIT DERIVATION</div>
+                <h3>One public bit mask locks YES or NO.</h3>
+                <p>No hidden prompt or weighting. The least significant bit of <code>rawUint16</code> decides deterministically: <code>1 → YES</code>, <code>0 → NO</code>.</p>
+                <div class="lock-datum"><code>(rawUint16 &amp; 1) === 1 ? "YES" : "NO"</code></div>
+              </li>
+              <li class="lock-step" data-step="3" tabindex="0">
+                <div class="lock-num">04 · HASH-CHAIN &amp; DUAL SEAL</div>
+                <h3>Receipt links to previous hash and seals twice.</h3>
+                <p>The receipt binds <code>seq</code> and <code>prevReceiptHash</code> into a SHA-256 <code>chainHash</code>, then seals <code>receiptHash</code> with both Ed25519 and post-quantum ML-DSA-65 (FIPS 204).</p>
+                <div class="lock-datum"><code>Ed25519 + ML-DSA-65 (FIPS 204)</code></div>
+              </li>
+              <li class="lock-step" data-step="4" tabindex="0">
+                <div class="lock-num">05 · WITNESS &amp; ARCHIVE</div>
+                <h3>Read-only Witness inscribes and archives.</h3>
+                <p>Only after dual-signature seal does The Witness append a short event observation, while the client draws the unique Wave-Print PNG from <code>rawUint16</code>.</p>
+                <div class="lock-datum"><code>Dual seal verified · Wave-Print 1200×1500</code></div>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="sculpture-stage" aria-label="Interactive 3D Horological Meridian Seal camera controls and artifact inspector">
+            <div class="seal-controls-bar">
+              <span class="mono-mini" id="sealAngleReadout">0x0000 · MERIDIAN SEAL</span>
+              <div class="seal-cam-btns">
+                <button type="button" class="prompt-chip is-active" data-seal-cam="wide">Wide</button>
+                <button type="button" class="prompt-chip" data-seal-cam="meridian">Meridian</button>
+                <button type="button" class="prompt-chip" data-seal-cam="core">Core</button>
+              </div>
+            </div>
+            <div class="anatomy-inspector" id="anatomyInspector">
+              <div class="ai-head">
+                <span class="mono-mini" id="aiStepBadge">STEP 01 / 05 · COMMIT LOCK</span>
+                <span class="status-chip" id="aiArtifactId">SYN-0001</span>
+              </div>
+              <div class="ai-body" id="aiBody"></div>
+            </div>
+          </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER IV · PLATE III: THE VACUUM ABYSS (1x DARK POLARITY FLIP)
+         ============================================================ -->
+    <div class="abyss-threshold top" id="abyssThresholdTop" aria-hidden="true">
+      <canvas id="seamCanvasTop" class="seam-canvas"></canvas>
+      <div class="wrap abyss-seam-wrap">
+        <span class="abyss-seam-line"></span>
+        <span class="abyss-seam-mark">IV · DESCENDING INTO THE VACUUM</span>
+        <span class="abyss-seam-line"></span>
+      </div>
+    </div>
+    <section class="abyss" id="beacon">
+      <div class="abyss-corridor-grid" aria-hidden="true"></div>
+      <div class="abyss-sweep" id="abyssSweep" aria-hidden="true"></div>
+      <div class="abyss-bg" id="abyssBg" aria-hidden="true">
+        <img
+          id="abyssFallbackImg"
+          src="/img/vacuum-abyss.webp"
+          srcset="/img/vacuum-abyss-sm.webp 960w, /img/vacuum-abyss.webp 1600w"
+          sizes="100vw"
+          width="1600"
+          height="900"
+          alt=""
+          loading="lazy"
+        >
+        <canvas id="abyssShaderCanvas" class="abyss-shader-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="wrap abyss-inner">
+        <div class="sec-head dark">
+          <div>
+            <p class="eyebrow dark"><span class="chap-num dark">IV</span>PLATE III · THE VACUUM ABYSS</p>
+            <h2 class="reveal-words">Robinhood Chain Quantum Entropy Beacon.</h2>
+          </div>
+          <p class="sec-lede dark">
+            Beneath the daily oracle sits a public entropy rail and Agent-Native MCP server. One true ANU vacuum pulse is drawn once per UTC day and cached for builders on Robinhood Chain.
+          </p>
+        </div>
+
+        <div class="beacon-layout">
+          <div class="beacon-panel">
+            <div class="beacon-head">
+              <div data-anim-scope>
+                <svg class="sy-glyph dark sy-anim sy-pulse" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" fill="currentColor"/>
+                  <circle class="sy-anim sy-ripple" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                </svg>
+                <span class="mono-tag dark" id="beaconStatusTag">CHECKING</span>
+                <span class="mono-mini dark" id="beaconCheckedAt">Checking register...</span>
+              </div>
+              <button type="button" class="refresh-btn dark" id="beaconRefreshBtn">Refresh ↻</button>
+            </div>
+            <p class="beacon-source-note" id="beaconSourceNote">Loading daily beacon register...</p>
+
+            <div class="quota-meter-wrap">
+              <div class="quota-meter-head">
+                <span class="mono-mini dark">MONTHLY ANU QUOTA GUARD (25 RESERVED FOR USER COLLAPSES)</span>
+                <span class="mono-mini dark" id="beaconQuotaLabel">100 / 100 remaining</span>
+              </div>
+              <div class="quota-track"><i id="beaconQuotaFill" style="width: 100%"></i></div>
+            </div>
+
+            <div class="beacon-table-wrap">
+              <table class="beacon-table">
+                <thead>
+                  <tr>
+                    <th>EPOCH / ID</th>
+                    <th>RAW HEX</th>
+                    <th>UINT16</th>
+                    <th>BIT</th>
+                    <th>TIMESTAMP (UTC)</th>
+                  </tr>
+                </thead>
+                <tbody id="beaconRows">
+                  <tr><td colspan="5" class="mono-mini dark">Opening beacon register...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="beacon-limit">
+              Cadence &amp; limit: One true ANU quantum vacuum pulse is drawn at most once per UTC day (sharing the 100 req/month ANU budget with live collapses, which take priority). On-chain Robinhood Chain Mainnet <code>4663</code> contracts are <strong>PLANNED</strong>; see <a class="inline-action-link dark" href="/contracts">/contracts →</a>.
+            </p>
+          </div>
+
+          <div class="beacon-spec-col">
+            <!-- MAINNET 4663 vs TESTNET 46630 NETWORK PANEL -->
+            <div class="dark-card" id="networkDualCard">
+              <div class="spec-card-head">
+                <span class="mono-mini dark">ROBINHOOD CHAIN DUAL NETWORKS (SERVER PROXY)</span>
+                <a class="refresh-btn dark" href="/contracts">/contracts ↗</a>
+              </div>
+              <div class="network-dual-grid">
+                <div class="net-box">
+                  <span class="mono-mini dark">MAINNET 4663</span>
+                  <strong id="netMainnetBlock">Checking RPC...</strong>
+                  <span class="mono-mini dark" id="netMainnetNote">Contracts: PLANNED</span>
+                </div>
+                <div class="net-box">
+                  <span class="mono-mini dark">TESTNET 46630</span>
+                  <strong id="netTestnetBlock">Checking RPC...</strong>
+                  <span class="mono-mini dark" id="netTestnetNote">Contracts: pending deploy</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- FLOOR #5 + B3: AGENT-NATIVE MCP + HTTP API + LIVE PROBE -->
+            <div class="dark-card">
+              <div class="spec-card-head">
+                <span class="mono-mini dark">AGENT-NATIVE MCP &amp; HTTP API</span>
+                <button type="button" class="refresh-btn dark" id="copySpecBtn">Copy</button>
+              </div>
+              <div class="spec-tabs" role="tablist" aria-label="Builder integration tabs">
+                <button type="button" role="tab" class="dark-tab active" data-spec="mcp" aria-selected="true">MCP (6 Tools)</button>
+                <button type="button" role="tab" class="dark-tab" data-spec="http" aria-selected="false">HTTP API</button>
+                <button type="button" role="tab" class="dark-tab" data-spec="js" aria-selected="false">Verify JS</button>
+              </div>
+              <pre class="code-box" id="specCodeBox"><code>// Endpoint: POST https://sayyn.xyz/mcp (JSON-RPC 2.0)
+// Tools: sayyn_signs · sayyn_collapse · sayyn_verify_receipt
+//        sayyn_track_record · sayyn_latest_beacon · sayyn_verify_chain
+{
+  "mcpServers": {
+    "sayyn": { "command": "node", "args": ["03-web/mcp/server.mjs"] }
+  }
+}</code></pre>
+
+              <!-- B3: LIVE CALL IT NOW PROBE -->
+              <div class="live-probe-controls">
+                <button type="button" class="probe-btn" id="callBeaconLiveBtn">Call /api/beacon live</button>
+                <button type="button" class="probe-btn sec" id="callMcpLiveBtn">Probe /mcp tools</button>
+              </div>
+              <pre class="code-box live-probe-out" id="liveProbeOutput" hidden></pre>
+            </div>
+
+            <div class="dark-card">
+              <span class="mono-mini dark" id="abyssTickerLabel">TOKEN UTILITY · PLANNED</span>
+              <ul class="dark-list">
+                <li><strong>Event collapse ritual:</strong> Free with rate limits so anyone can bind BitGo signs and collapse events cleanly.</li>
+                <li><strong>Premium &amp; collective questions:</strong> Planned to burn <span class="cfg-ticker" data-off-text="the launch token">the launch token</span> on Robinhood Chain.</li>
+                <li><strong>Beacon &amp; MCP metering:</strong> Planned post-launch for higher-cadence agent and dApp consumers.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="abyss-threshold bottom" id="abyssThresholdBottom" aria-hidden="true">
+      <canvas id="seamCanvasBottom" class="seam-canvas"></canvas>
+      <div class="wrap abyss-seam-wrap" data-anim-scope>
+        <span class="abyss-seam-line"></span>
+        <span class="abyss-seam-dot sy-anim sy-pulse"></span>
+        <span class="abyss-seam-mark bottom">APERTURE OF SILENCE · PLATE IV</span>
+        <span class="abyss-seam-dot sy-anim sy-pulse"></span>
+        <span class="abyss-seam-line"></span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         PLATE IV · FULL-BLEED INTERACTIVE STILL WATER
+         ============================================================ -->
+    <section class="cine-band cine-still" id="still">
+      <div class="cine-media" id="stillMedia">
+        <img
+          id="stillImg"
+          src="/img/still-water.webp"
+          srcset="/img/still-water-sm.webp 960w, /img/still-water.webp 1600w"
+          sizes="100vw"
+          width="1600"
+          height="900"
+          alt="Calm monochrome sumi-e water horizon weeping gently into concentric ripples"
+          loading="lazy"
+        >
+        <canvas id="stillCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="wrap cine-copy center">
+        <span class="mono-mini still-tag">PLATE IV · WEEPING STILL WATER · CLICK SKY FOR DROPS · WATER FOR WAVE</span>
+        <p class="cine-statement reveal-words">After measurement,<br>only the proof remains.</p>
+        <p class="cine-sub">The storm weeps into silence. Anyone holding your raw uint16 and chain hashes can recompute the full ledger below, offline in the browser.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER V · HASH-CHAINED LEDGER + B2 TAMPER DEMO + BIT VERIFIER
+         ============================================================ -->
+    <section class="sec" id="verify">
+      <div class="wrap">
+        <div class="draw-line" aria-hidden="true"></div>
+
+        <!-- FLOOR #2 + B2: HASH-CHAINED COLLAPSE LEDGER -->
+        <div class="chain-ledger" id="chainLedger">
+          <div class="chain-head">
+            <div>
+              <p class="eyebrow"><span class="chap-num">V</span>TAMPER-EVIDENT LEDGER</p>
+              <h2 class="reveal-words">Hash-Chained Collapse Ledger.</h2>
+              <p class="body-copy">
+                Every Collapse Receipt links to the previous receipt's SHA-256 hash from genesis. Recompute the entire chain inside your browser, or tamper one byte to watch downstream links break.
+              </p>
+            </div>
+            <div class="chain-controls">
+              <button type="button" class="btn-primary sm" id="recomputeChainBtn">Recompute full chain in browser</button>
+              <button type="button" class="btn-ghost sm" id="tamperChainBtn">Tamper 1 byte</button>
+              <button type="button" class="btn-ghost sm" id="restoreChainBtn" hidden>Restore verified chain</button>
+            </div>
+          </div>
+
+          <div class="chain-status-bar" id="chainStatusBar" data-state="ok">
+            <span class="status-chip live" id="chainStatusBadge">WAITING VERIFICATION</span>
+            <span class="mono-mini" id="chainMetaText">Loading SHA-256 chain from genesis...</span>
+          </div>
+
+          <div class="tamper-notice" id="tamperNotice" hidden>
+            <span class="sim-tag">SIMULATION · BROWSER MEMORY ONLY</span>
+            <p id="tamperNoticeText">Mutated 1 byte in memory.</p>
+          </div>
+
+          <div class="chain-strip" id="chainStrip" aria-label="Hash-chained collapse receipts"></div>
+        </div>
+
+        <div class="draw-line verifier-divider" aria-hidden="true"></div>
+
+        <!-- INDEPENDENT CLIENT BIT VERIFIER -->
+        <div class="verifier-grid">
+          <div>
+            <p class="eyebrow">CALCULATE IT YOURSELF</p>
+            <h3 class="reveal-words">Verify any single receipt bit offline.</h3>
+            <p class="body-copy">
+              Paste any raw quantum value (decimal <code>0..65535</code> or hex <code>0x0000..0xFFFF</code>). Watch the 16 bits and the deterministic wave-print morph live with zero network calls.
+            </p>
+            <div class="verifier-inputs">
+              <label class="sr-only" for="verifyInput">Raw uint16 or hex value</label>
+              <input id="verifyInput" type="text" value="0x8A3F" placeholder="e.g. 35391 or 0x8A3F" spellcheck="false">
+              <button type="button" class="btn-ghost" id="useLastBtn">Use latest receipt</button>
+            </div>
+            <p class="mono-mini muted-note">Rule: <code>(rawUint16 &amp; 1) === 1 ? "YES" : "NO"</code></p>
+          </div>
+
+          <div class="verifier-out" id="verifierOut">
+            <div class="v-top">
+              <span class="mono-mini">INDEPENDENT CLIENT DERIVATION</span>
+              <span class="v-verdict" id="vVerdict">YES</span>
+            </div>
+            <div class="v-bits" id="vBits" aria-label="16-bit binary representation"></div>
+            <canvas id="verifierWaveCanvas" width="600" height="170" class="verifier-wave-canvas" aria-label="Live deterministic wave-print for entered raw value"></canvas>
+            <dl class="v-specs">
+              <div><dt>DECIMAL</dt><dd id="vDec">35391</dd></div>
+              <div><dt>HEXADECIMAL</dt><dd id="vHex">0x8A3F</dd></div>
+              <div><dt>LEAST SIGNIFICANT BIT</dt><dd id="vLsb">1 → YES</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER VI · THE BOUNDARIES (HARD WALLS + B1 + B4 + B5 + B6 + FAQ)
+         ============================================================ -->
+    <section class="sec boundaries-sec" id="boundaries">
+      <div class="wrap">
+        <div class="draw-line" aria-hidden="true"></div>
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow"><span class="chap-num">VI</span>HONESTY AS ARCHITECTURE</p>
+            <h2 class="reveal-words">The Boundaries.</h2>
+          </div>
+          <p class="sec-lede">
+            Live, simulation, or planned: never blurred. Every hard wall, actor capability, dependency limit, and weakest objection is printed on the record.
+          </p>
+        </div>
+
+        <div class="boundary-pills">
+          <div><span class="mono-mini">LIVE TODAY</span><strong>BitGo Signs, SHA-256 chain, Ed25519 + ML-DSA-65 dual seal, Track Record &amp; MCP</strong></div>
+          <div><span class="mono-mini">MAINNET 4663 / TESTNET 46630</span><strong>Contracts tracked transparently on <a class="inline-action-link" href="/contracts">/contracts →</a></strong></div>
+          <div><span class="mono-mini">PUBLIC AUDIT</span><a class="inline-action-link" href="/proof">Open /proof status ledger →</a></div>
+        </div>
+
+        <!-- FLOOR #6: HARD WALLS TABLE -->
+        <div class="boundary-block">
+          <div class="bb-head">
+            <h3>Hard walls: what the oracle can never do</h3>
+            <span class="mono-mini">PROTOCOL CONSTRAINTS</span>
+          </div>
+          <div class="hscroll-table-wrap">
+            <table class="walls-table">
+              <thead>
+                <tr>
+                  <th>Mechanism</th>
+                  <th>Current Rule</th>
+                  <th>Hard Wall</th>
+                  <th>Operator Power</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Commit order</strong></td>
+                  <td><code>commitHash</code> stamped before ANU draw</td>
+                  <td>Cannot reorder timestamps</td>
+                  <td>Cannot read question before draw order</td>
+                </tr>
+                <tr>
+                  <td><strong>Derivation rule</strong></td>
+                  <td><code>rawUint16 &amp; 1</code></td>
+                  <td>Immutable per receipt</td>
+                  <td>Cannot switch bit mask or bias odds</td>
+                </tr>
+                <tr>
+                  <td><strong>ANU quota</strong></td>
+                  <td>100 req/UTC month (25 reserved for user collapses)</td>
+                  <td>Hard monthly ceiling; honest <code>SIMULATION</code> fallback</td>
+                  <td>Cannot spoof <code>simulated: false</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Dual Seal</strong></td>
+                  <td><code>Ed25519</code> + <code>ML-DSA-65 (FIPS 204)</code></td>
+                  <td>Real cryptographic signatures verified at <code>/api/verify/:id</code>; server-held key rotation limit noted honestly</td>
+                  <td>Cannot edit past verdicts without invalidating both seals</td>
+                </tr>
+                <tr>
+                  <td><strong>Smart contracts</strong></td>
+                  <td>Mainnet <code>4663</code> marked <code>PLANNED</code>; Testnet <code>46630</code> slots tracked at <code>/contracts</code></td>
+                  <td>Unaudited until published and verified on explorer</td>
+                  <td>Never fake-labeled live before explorer verification</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- B1: WHO CAN DO WHAT 4-ACTOR MATRIX -->
+        <div class="boundary-block">
+          <div class="bb-head">
+            <h3>Who can do what</h3>
+            <span class="mono-mini">◆ ALLOWED · ◇ IMPOSSIBLE</span>
+          </div>
+          <div class="hscroll-table-wrap">
+            <table class="actor-matrix">
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>You (Visitor)</th>
+                  <th>SAYYN Server</th>
+                  <th>ANU Canberra</th>
+                  <th>The Witness AI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Submit Robinhood Chain event question &amp; optional address</td>
+                  <td class="has">◆</td><td class="no">◇</td><td class="no">◇</td><td class="no">◇</td>
+                </tr>
+                <tr>
+                  <td>Stamp pre-measurement <code>commitHash</code> &amp; sign receipt</td>
+                  <td class="no">◇</td><td class="has">◆</td><td class="no">◇</td><td class="no">◇</td>
+                </tr>
+                <tr>
+                  <td>Generate vacuum fluctuation <code>uint16</code></td>
+                  <td class="no">◇</td><td class="no">◇</td><td class="has">◆</td><td class="no">◇</td>
+                </tr>
+                <tr>
+                  <td>Write post-collapse commentary</td>
+                  <td class="no">◇</td><td class="no">◇</td><td class="no">◇</td><td class="has">◆</td>
+                </tr>
+                <tr>
+                  <td>Recompute SHA-256 chain &amp; bit rule offline</td>
+                  <td class="has">◆</td><td class="has">◆</td><td class="no">◇</td><td class="no">◇</td>
+                </tr>
+                <tr class="impossible">
+                  <td>Pick YES/NO after reading the question</td>
+                  <td class="no">◇</td><td class="no">◇</td><td class="no">◇</td><td class="no">◇</td>
+                </tr>
+                <tr class="impossible">
+                  <td>Re-roll <code>rawUint16</code> for the same commit</td>
+                  <td class="no">◇</td><td class="no">◇</td><td class="no">◇</td><td class="no">◇</td>
+                </tr>
+                <tr class="impossible">
+                  <td>Edit a past receipt in the chain silently</td>
+                  <td class="no">◇</td><td class="no">◇</td><td class="no">◇</td><td class="no">◇</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- B4 + B6: SEEN ELSEWHERE / IN SAYYN + TOKEN ANTI-CLONE SHIELD -->
+        <div class="b4-b6-grid">
+          <div class="boundary-block compact">
+            <div class="bb-head">
+              <h3>Seen elsewhere / In SAYYN</h3>
+              <span class="mono-mini">ARCHITECTURE DIFF</span>
+            </div>
+            <div class="hscroll-table-wrap">
+              <table class="seen-table">
+                <thead>
+                  <tr><th>Generic Oracle Pattern</th><th>In SAYYN</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>AI model picks YES/NO via hidden prompt</td><td><code>rawUint16 &amp; 1</code> decides before Witness AI ever runs</td></tr>
+                  <tr><td>Unseeded PRNG called after button click</td><td>Question committed via SHA-256 before Canberra measurement</td></tr>
+                  <tr><td>Silent fake randomness when API drops</td><td>Explicit per-receipt <code>SIMULATION</code> label + panel degraded state</td></tr>
+                  <tr><td>Editable database rows with no history</td><td>Append-only SHA-256 hash chain + browser tamper check</td></tr>
+                  <tr><td>Token ticker/CA mixed with off-chain logic</td><td>Token utility never alters physics; CA validated as EVM <code>0x</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- B6: TOKEN SEPARATION & ANTI-CLONE SHIELD -->
+          <div class="boundary-block compact token-shield" id="tokenShield">
+            <div class="bb-head">
+              <h3>Token separation &amp; anti-clone shield</h3>
+              <span class="mono-mini live-kicker" id="boundariesTicker" data-anim-scope><i class="live-dot-mini sy-anim sy-pulse" aria-hidden="true"></i><span id="boundariesTickerText">Revealed at launch</span></span>
+            </div>
+            <p class="shield-rule">Token utility does not alter physics verdicts. Every yes/no bit derives solely from <code>rawUint16 &amp; 1</code>.</p>
+            <dl class="shield-specs">
+              <div><dt>VENUE</dt><dd id="boundariesVenue">Robinhood Chain (4663)</dd></div>
+              <div><dt>OFFICIAL CA</dt><dd id="boundariesCa">Published here and /proof at launch</dd></div>
+              <div><dt>CA VALIDATION</dt><dd>Strict 42-char Robinhood Chain EVM format enforced in Admin</dd></div>
+            </dl>
+            <p class="shield-warn">Anti-clone rule: if an address is not shown in this dock or on <a class="inline-action-link" href="/proof">/proof</a>, it is not SAYYN.</p>
+          </div>
+        </div>
+
+        <!-- B5: WORDS ON THIS PAGE GLOSSARY -->
+        <div class="boundary-block" id="glossary">
+          <div class="bb-head">
+            <h3>Words on this page</h3>
+            <span class="mono-mini">6 PLAIN DEFINITIONS</span>
+          </div>
+          <dl class="glossary-grid">
+            <div><dt>Commit Hash</dt><dd>A SHA-256 fingerprint locking your question, address, and nonce before any random number is requested.</dd></div>
+            <div><dt>Quantum Vacuum Fluctuation</dt><dd>Sub-atomic electromagnetic noise measured in real time by ANU Canberra's optical vacuum detector.</dd></div>
+            <div><dt>Least Significant Bit</dt><dd>The final bit (0 or 1) of a 16-bit integer, checked by <code>rawUint16 &amp; 1</code> to produce NO or YES.</dd></div>
+            <div><dt>Hash-Chained Receipt</dt><dd>A signed record whose SHA-256 hash includes the previous receipt's hash, breaking visibly if history changes.</dd></div>
+            <div><dt>The Witness</dt><dd>A read-only commentator invoked after the verdict and signature seal; it cannot read before draw or change YES/NO.</dd></div>
+            <div><dt>SIMULATION Fallback</dt><dd>Honest local CSPRNG mode used when the ANU key is unset or exhausted, always tagged explicitly per receipt.</dd></div>
+          </dl>
+        </div>
+
+        <div class="faq-block">
+          <div class="faq-intro">
+            <p class="eyebrow">ASKED FIRST</p>
+            <h3 class="reveal-words">Weakest points, stated plainly.</h3>
+            <p class="body-copy">Every protocol has a hard objection. Ours comes first.</p>
+            <a class="btn-ghost proof-link-btn" href="/proof">Open full /proof ledger →</a>
+          </div>
+          <div class="faq-list">
+            <details open>
+              <summary>What is the weakest point of this oracle right now?</summary>
+              <p>Signing keys for Ed25519 and ML-DSA-65 (FIPS 204) live on the server until threshold custody / on-chain settlement ships, and ANU vacuum requests remain SIMULATION until ANU_API_KEY is set. Every simulated receipt is explicitly tagged.</p>
+            </details>
+            <details>
+              <summary>Are the BitGo signs predictions or financial advice?</summary>
+              <p>Neither. Signs are raw public records from BitGo/BitGoJS <code>hoodethTokens.ts</code> commits, pull requests, and Robinhood Chain Mainnet 4663 <code>eth_getCode</code> checks. A sign confirms public history; it never recommends a trade.</p>
+            </details>
+            <details>
+              <summary>How do I know the server didn't pick YES or NO after reading my question?</summary>
+              <p>The commit hash <code>sha256(question | address | nonce | signId)</code> is stamped before the vacuum draw, the bit rule <code>rawUint16 &amp; 1</code> is immutable, and both Ed25519 and ML-DSA-65 seal the receipt on an append-only SHA-256 chain.</p>
+            </details>
+            <details>
+              <summary>Can The Witness AI override a verdict?</summary>
+              <p>No. The Witness is invoked only after the raw uint16, chain hash, and dual seal complete. If offline or unconfigured, physics verdicts still finalize untouched.</p>
+            </details>
+            <details>
+              <summary>What is deployed on Mainnet 4663 vs Testnet 46630?</summary>
+              <p>Mainnet 4663 oracle contracts are strictly PLANNED; live BitGo custody ERC-20 tokens are probed read-only via <code>eth_getCode</code>. Testnet 46630 contract slots are tracked transparently at <a class="inline-action-link" href="/contracts">/contracts</a>.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-sculpture-wrap">
+      <div class="footer-sculpture-head">
+        <span class="mono-mini">INTERACTIVE INK WORDMARK · SWEEP CURSOR OR CLICK TO COLLAPSE</span>
+        <span class="mono-mini" id="footerChainNote">ROBINHOOD CHAIN 4663 · TESTNET 46630</span>
+      </div>
+      <canvas id="footerLogoCanvas" class="footer-logo-canvas" aria-label="Interactive SAYYN ink-particle wordmark"></canvas>
+    </div>
+
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#chamber">
+          <img class="brand-emblem" src="/brand/sayyn-logo-128.png" width="28" height="28" alt="SAYYN emblem">
+          <span>SAYYN</span>
+        </a>
+        <p class="footer-note">Commit-before-measure event oracle for BitGo &amp; <span id="footerVenueNote">Robinhood Chain (4663)</span>.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#chamber">Chamber</a>
+        <a href="#signs">Signs</a>
+        <a href="#collective">Collective</a>
+        <a href="#proof-core">Proof</a>
+        <a href="#beacon">Abyss</a>
+        <a href="#verify">Ledger</a>
+        <a href="/contracts">Contracts</a>
+        <a href="/docs">Docs</a>
+        <a href="/proof">Status</a>
+        <a href="/mcp">MCP</a>
+      </nav>
+    </div>
+    <div class="wrap footer-legal">
+      <span>Official ticker: <strong id="footerTicker">Revealed at launch</strong> · Verify addresses only on sayyn.xyz and /proof.</span>
+      <span>© 2026 SAYYN</span>
+    </div>
+  </footer>
+
+  <!-- FULL-SCREEN MUSEUM GALLERY FRAME INSPECTION MODAL -->
+  <div class="gallery-modal" id="galleryModal" hidden role="dialog" aria-modal="true" aria-label="Full-frame Collapse Receipt exhibition">
+    <div class="gm-backdrop" id="gmBackdrop"></div>
+    <div class="gm-frame" id="gmFrame">
+      <div class="gm-top">
+        <div class="gm-id-row">
+          <span class="mono-tag" id="gmId">SYN-0001</span>
+          <span class="status-chip" id="gmBadge">SIMULATION</span>
+        </div>
+        <button type="button" class="btn-ghost sm" id="gmCloseBtn">Close (Esc)</button>
+      </div>
+
+      <div class="gm-canvas-wrap">
+        <canvas id="gmWaveCanvas" width="960" height="460" class="gm-wave-canvas"></canvas>
+      </div>
+
+      <div class="gm-meta-grid">
+        <div>
+          <span class="mono-mini">QUESTION</span>
+          <p class="gm-q" id="gmQuestion">Pending question</p>
+          <p class="gm-witness" id="gmWitness">Pending witness</p>
+        </div>
+        <div class="gm-verdict-box">
+          <div class="gm-verdict" id="gmVerdict">YES</div>
+          <div class="mono-mini" id="gmHex">0x0000 · bit 0</div>
+        </div>
+      </div>
+
+      <div class="gm-actions">
+        <span class="mono-mini" id="gmHash">Commit pending</span>
+        <div class="gm-action-btns">
+          <button type="button" class="btn-primary sm" id="gmDownloadBtn">Download 1200×1500 PNG</button>
+          <a class="btn-ghost sm" id="gmShareBtn" target="_blank" rel="noopener">Share on X ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINGLE BOTTOM-CENTER FLOATING CA BAR + POPUP -->
+  <div class="ca-dock" id="caDock">
+    <div class="ca-popup" id="caPopup" hidden role="dialog" aria-label="Official token and channels">
+      <div class="ca-pop-head">
+        <span class="mono-mini">OFFICIAL CONTRACT &amp; CHANNELS</span>
+        <button type="button" class="ca-pop-close" id="caCloseBtn" aria-label="Close">×</button>
+      </div>
+      <dl class="ca-pop-specs">
+        <div><dt>TICKER</dt><dd id="popTicker">Revealed at launch</dd></div>
+        <div><dt>VENUE</dt><dd id="popVenue">Robinhood Chain (4663)</dd></div>
+        <div><dt>CONTRACT ADDRESS</dt><dd id="popCa">Published here at launch</dd></div>
+        <div><dt>OFFICIAL CHANNELS</dt><dd id="popChannels">Configured at launch</dd></div>
+      </dl>
+      <p class="ca-pop-warn">Anti-clone rule: if a contract address is not displayed inside this bar or on <a class="inline-action-link" href="/proof">/proof</a>, it is not us.</p>
+      <div class="ca-pop-actions">
+        <button type="button" class="btn-primary sm" id="popCopyBtn" disabled>Copy CA</button>
+        <a class="btn-ghost sm" id="popTradeBtn" href="/proof">View /proof →</a>
+      </div>
+    </div>
+
+    <div class="ca-pill" data-anim-scope role="region" aria-label="Contract address bar">
+      <span class="ca-dot sy-anim sy-pulse" id="caDot" aria-hidden="true"></span>
+      <span class="ca-text" id="caPillText">Token · CA at launch</span>
+      <button type="button" class="ca-action" id="caQuickCopy" hidden>Copy</button>
+      <button type="button" class="ca-action" id="caToggleBtn" aria-expanded="false" aria-controls="caPopup">Details ↑</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
